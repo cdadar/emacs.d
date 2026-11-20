@@ -7,9 +7,15 @@
 (use-package eglot
   :custom
   (eglot-extend-to-xref t)
-  (eglot-code-action-indicator "✓")
-  (eglot-code-action-indications '(eldoc-hint mode-line))
   :config
+  ;; Eglot 1.26 moved code action indicators into the `refactor'
+  ;; package, making `eglot-code-action-*' obsolete aliases.  Its
+  ;; `refactor-suggestion-mode' always shows the mode-line indicator.
+  (if (boundp 'refactor-indicator)
+      (setq refactor-indicator "✓"
+            refactor-indications '(eldoc-hint))
+    (setq eglot-code-action-indicator "✓"
+          eglot-code-action-indications '(eldoc-hint mode-line)))
   ;; Emacs 31 turns on eglot-semantic-tokens-mode by default, which can be
   ;; slow and visually noisy; disable it.
   (defun sanityinc/disable-eglot-semantic-tokens ()
