@@ -227,6 +227,23 @@ mismatch in LaTeX.  INFO is ignored."
 却排在注入 xeCJK 的 `default-cjk-font' 之前，于是对“没自己声明 CJK 字体”的笔记
 双双静默跳过。")
 
+(defun cdadar/org-beamer-toggle-allowframebreaks ()
+  "Toggle the global Beamer default `allowframebreaks'.
+
+Beamer cannot use overlays on a frame that has `allowframebreaks'.
+This flips `org-beamer-frame-default-options' between
+\"allowframebreaks\" and the empty string.  A file that sets the
+same variable with `#+BIND' keeps its own value during export."
+  (interactive)
+  (require 'ox-beamer)
+  (setq org-beamer-frame-default-options
+        (if (member "allowframebreaks"
+                    (split-string org-beamer-frame-default-options "," t "[ \t]+"))
+            ""
+          "allowframebreaks"))
+  (message "Beamer 全局 allowframebreaks：%s"
+           (if (string-empty-p org-beamer-frame-default-options) "关" "开")))
+
 (use-package ox
   :ensure nil
   :after org
