@@ -130,6 +130,7 @@
 (require 'init-org-roam)
 (require 'init-org-latex-fonts)
 (require 'init-org-latex-export)
+(require 'init-org-ppt)
 (require 'init-nxml)
 (require 'init-html)
 (require 'init-css)

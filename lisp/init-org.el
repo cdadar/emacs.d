@@ -378,6 +378,7 @@ typical word processor."
     (define-key sanityinc/org-global-prefix-map (kbd "c") #'cdadar/org-replace-circled-numbers)
     (define-key sanityinc/org-global-prefix-map (kbd "h") #'cdadar/org-wrap-hebrew-greek)
     (define-key sanityinc/org-global-prefix-map (kbd "p") #'cdadar/org-latex-export-to-pdf-async)
+    (define-key sanityinc/org-global-prefix-map (kbd "P") #'cdadar/org-sync-ppt)
     (define-key global-map (kbd "C-c o") sanityinc/org-global-prefix-map))
 
   ;; === UI ===
